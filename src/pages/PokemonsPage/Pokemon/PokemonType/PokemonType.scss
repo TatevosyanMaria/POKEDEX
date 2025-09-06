@@ -1,0 +1,77 @@
+.pokemon-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 16px;
+}
+
+.pokemon-type {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: capitalize;
+  color: #fff;
+  line-height: 1;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.1),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  user-select: none;
+  letter-spacing: 0.2px;
+}
+
+.pokemon-type.grass {
+  background: #78c850;
+}
+.pokemon-type.poison {
+  background: #a040a0;
+}
+.pokemon-type.fire {
+  background: #f08030;
+}
+.pokemon-type.water {
+  background: #6890f0;
+}
+.pokemon-type.electric {
+  background: #f8d030;
+  color: #222;
+}
+.pokemon-type.bug {
+  background: #a8b820;
+}
+.pokemon-type.flying {
+  background: #a890f0;
+}
+.pokemon-type.normal {
+  background: #a8a878;
+}
+.pokemon-type.ground {
+  background: #e0c068;
+}
+.pokemon-type.fairy {
+  background: #ee99ac;
+}
+.pokemon-type.psychic {
+  background: #f85888;
+}
+.pokemon-type.rock {
+  background: #b8a038;
+}
+.pokemon-type.steel {
+  background: #b8b8d0;
+  color: #222;
+}
+.pokemon-type.ice {
+  background: #98d8d8;
+  color: #222;
+}
+.pokemon-type.dragon {
+  background: #7038f8;
+}
+.pokemon-type.ghost {
+  background: #705898;
+}
+.pokemon-type.fighting {
+  background: #c03028;
+}

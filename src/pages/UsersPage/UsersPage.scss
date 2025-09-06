@@ -1,0 +1,105 @@
+.users {
+  padding: 24px;
+}
+
+.users__title {
+  margin: 0 0 16px;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.users__status {
+  padding: 16px;
+  border: 1px dashed #e5e7eb;
+  border-radius: 10px;
+  color: #475569;
+  background: #f8fafc;
+}
+
+.users__grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+.users__card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+.users__head {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.users__avatar {
+  border-radius: 50%;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+}
+
+.users__meta {
+  display: grid;
+  gap: 4px;
+  text-align: left;
+  justify-items: start;
+}
+
+.users__name {
+  font-weight: 700;
+  color: black;
+  text-align: left;
+  justify-self: start;
+}
+
+.users__email {
+  font-size: 13px;
+  color: #64748b;
+  text-align: left;
+  justify-self: start;
+}
+
+.users__team {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.users__poke {
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #c7d2fe;
+  border-radius: 50%;
+  background: #eef2ff;
+
+  img {
+    width: 64px;
+    height: 64px;
+    image-rendering: -webkit-optimize-contrast;
+  }
+}
+
+.users__empty {
+  padding: 8px 10px;
+  border: 1px dashed #e5e7eb;
+  border-radius: 10px;
+  color: #64748b;
+  background: #f8fafc;
+}
+
+html.theme-dark .users__card {
+  background: #959599;
+}

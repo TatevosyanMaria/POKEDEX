@@ -1,0 +1,348 @@
+$gap: 20px;
+$radius: 16px;
+$shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
+
+.pokedex {
+  --items-visible: 6;
+  --poke-item-h: 96px;
+  --poke-gap: 12px;
+}
+
+.pokedex {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+  display: grid;
+  gap: $gap;
+  grid-template-columns: 1fr 320px;
+  color: #111;
+}
+
+.pokedex__details {
+  min-width: 0;
+}
+
+.details-card {
+  background: #fff;
+  border-radius: $radius;
+  overflow: hidden;
+  box-shadow: $shadow;
+
+  &__header {
+    position: relative;
+    padding: 24px;
+    background: #b57cf2;
+
+    &[data-type='electric'] {
+      background: #f7c85b;
+    }
+    &[data-type='fire'] {
+      background: #f26d5b;
+    }
+    &[data-type='water'] {
+      background: #5bb2f7;
+    }
+    &[data-type='grass'] {
+      background: #6fd18c;
+    }
+    &[data-type='ghost'] {
+      background: #a073e3;
+    }
+    &[data-type='dragon'] {
+      background: #6f93ff;
+    }
+  }
+
+  &__header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+
+  &__id {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.25);
+    color: #fff;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+    z-index: 2;
+    font-size: clamp(12px, 2vw, 14px);
+  }
+
+  &__title {
+    margin: 0;
+    text-transform: capitalize;
+    letter-spacing: 0.3px;
+    font-size: clamp(22px, 3vw, 42px);
+    color: #fff;
+  }
+
+  &__art {
+    width: min(300px, 80%);
+    height: min(300px, 80vw);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+
+    .poke-art {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+
+      &.is-ready {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  }
+
+  &__body {
+    padding: 24px;
+    background: #fafafa;
+  }
+}
+
+.stats-abilities {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $gap;
+}
+
+.stats,
+.abilities {
+  h3 {
+    margin: 0 0 10px;
+    font-size: 18px;
+    font-weight: 700;
+  }
+}
+
+.kv {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  li {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid #e5e5e5;
+    font-size: 14px;
+    text-transform: lowercase;
+
+    span {
+      &:first-child {
+        opacity: 0.8;
+      }
+      &.value {
+        font-weight: 600;
+      }
+    }
+  }
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  li {
+    padding: 6px 0;
+    border-bottom: 1px solid #e5e5e5;
+    font-size: 14px;
+    text-transform: lowercase;
+    text-align: left;
+  }
+}
+
+.skeleton {
+  height: 560px;
+  border-radius: $radius;
+  background: linear-gradient(90deg, #eaeaea 25%, #f6f6f6 50%, #eaeaea 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s infinite;
+}
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.poke-carousel {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 8px;
+}
+
+.carousel__btn {
+  place-self: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: black;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease, background 0.2s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+    background: rgba(255, 255, 255, 0.15);
+  }
+  &.is-disabled {
+    opacity: 0.35;
+    pointer-events: none;
+  }
+}
+
+.poke-viewport {
+  max-height: calc(
+    var(--items-visible) * (var(--poke-item-h) + var(--poke-gap)) -
+      var(--poke-gap)
+  );
+  overflow: hidden auto;
+  padding-right: 4px;
+  scrollbar-width: thin;
+}
+
+.poke-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--poke-gap, 12px);
+}
+
+.poke-list__item {
+  height: var(--poke-item-h);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 50px 0 0 50px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  text-decoration: none;
+  backdrop-filter: blur(4px);
+  transition: transform 0.12s ease, background-color 0.12s ease,
+    border-color 0.12s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+  &.is-active {
+    background: #2a80b9;
+    border-color: grey;
+  }
+}
+
+.poke-list__avatar {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 50%;
+  padding: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.poke-list__name {
+  margin-left: auto;
+  text-transform: capitalize;
+  font-weight: 1000;
+  text-align: left;
+  max-width: 170px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #000;
+}
+
+html.theme-light .poke-list__item {
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  color: #111;
+}
+
+html.theme-light .poke-list__item .poke-list__name {
+  color: #111;
+}
+
+html.theme-light .poke-list__item:hover {
+  border-color: #d1d5db;
+  background: #f9fafb;
+}
+
+html.theme-light .poke-list__item.is-active {
+  border-color: #1f6fa3;
+  color: #fff;
+}
+
+@media (max-width: 960px) {
+  .pokedex {
+    grid-template-columns: 1fr;
+  }
+  .pokedex__sidebar {
+    order: -1;
+  }
+
+  .poke-carousel {
+    grid-template-rows: 1fr auto;
+    grid-auto-flow: column;
+  }
+
+  .carousel__btn--prev,
+  .carousel__btn--next {
+    position: sticky;
+    bottom: 12px;
+    z-index: 2;
+  }
+
+  .poke-viewport {
+    max-height: none;
+    overflow: auto hidden;
+    display: grid;
+    align-items: center;
+  }
+
+  .poke-list {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 260px;
+    gap: var(--poke-gap, 12px);
+  }
+
+  .poke-list__item {
+    height: 86px;
+    border-radius: 16px;
+  }
+
+  .details-card__id {
+    top: 12px;
+    right: 12px;
+  }
+}
+
+@media (max-width: 420px) {
+  .poke-list__name {
+    max-width: 130px;
+    font-size: 14px;
+  }
+}
